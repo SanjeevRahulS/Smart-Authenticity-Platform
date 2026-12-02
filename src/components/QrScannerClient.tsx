@@ -79,7 +79,7 @@ export function QrScannerClient() {
     }
 
     try {
-      const { Html5Qrcode } = await import("html5-qrcode");
+      const { Html5Qrcode, Html5QrcodeSupportedFormats } = await import("html5-qrcode");
       const cameras = await Html5Qrcode.getCameras();
       if (!cameras || cameras.length === 0) {
         setPhase("error");
@@ -87,12 +87,31 @@ export function QrScannerClient() {
         return;
       }
 
-      const scanner = new Html5Qrcode(SCAN_REGION_ID, { verbose: false });
+      const scanner = new Html5Qrcode(SCAN_REGION_ID, {
+        verbose: false,
+        useBarCodeDetectorIfSupported: true,
+        formatsToSupport: [
+          Html5QrcodeSupportedFormats.QR_CODE,
+          Html5QrcodeSupportedFormats.EAN_13,
+          Html5QrcodeSupportedFormats.EAN_8,
+          Html5QrcodeSupportedFormats.UPC_A,
+          Html5QrcodeSupportedFormats.UPC_E,
+          Html5QrcodeSupportedFormats.CODE_128,
+          Html5QrcodeSupportedFormats.CODE_39,
+          Html5QrcodeSupportedFormats.ITF,
+        ],
+      });
       scannerRef.current = scanner;
 
       await scanner.start(
         { facingMode: "environment" },
-        { fps: 10, qrbox: { width: 220, height: 220 } },
+        {
+          fps: 10,
+          qrbox: (width, height) => ({
+            width: Math.floor(width * 0.92),
+            height: Math.floor(height * 0.55),
+          }),
+        },
         async (decodedText) => {
           if (navigatingRef.current) return;
           const token = extractVerificationToken(decodedText);

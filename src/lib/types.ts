@@ -53,6 +53,21 @@ export interface VerificationResponse {
   checkedAt: string;
 }
 
+export interface OnlineBarcodeLookup {
+  barcode: string;
+  found: boolean;
+  source: string;
+  sourceUrl: string;
+  product: {
+    name: string | null;
+    brand: string | null;
+    categories: string | null;
+    quantity: string | null;
+    countries: string | null;
+    imageUrl: string | null;
+  } | null;
+}
+
 export interface BulkVerificationItem extends VerificationResponse {
   serial: string;
 }

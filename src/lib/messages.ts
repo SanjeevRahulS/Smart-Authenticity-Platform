@@ -44,9 +44,9 @@ export const MESSAGES = {
   },
 
   scan: {
-    heading: "Scan a product QR code",
+    heading: "Scan a product QR code or barcode",
     intro:
-      "Point your camera at the QR code on the label. Nothing is uploaded; only the code is checked.",
+      "Scan a manufacturer QR label to check authenticity, or scan a retail barcode to look for a product listing online.",
     startCamera: "Start camera scan",
     stopCamera: "Stop camera",
     startingCamera: "Starting camera...",
@@ -58,7 +58,7 @@ export const MESSAGES = {
       "No working camera was found on this device. Please use manual entry to type the serial or batch number instead.",
     unrecognizedCode:
       "A code was scanned, but it did not contain a valid serial or verification link. Try scanning again or enter details manually.",
-    detectedRedirect: "Code detected. Opening verification result...",
+    detectedRedirect: "Code detected. Checking product information...",
     manualFallbackPrompt: "Prefer to type the code or having camera trouble?",
     manualFallbackLink: "Enter details manually",
   },

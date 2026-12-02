@@ -106,6 +106,19 @@ body {
 .results-note-icon svg { width: 23px; }
 .results-note h2 { font-size: 18px; }
 .results-note p:last-child { max-width: 950px; margin: 8px 0 0; color: #637680; font-size: 12px; line-height: 1.8; }
+.online-report { border: 1px solid #cfe3d5; border-radius: 18px; padding: 24px; background: linear-gradient(145deg, #fff, #f6fbf6); box-shadow: 0 10px 28px rgba(38, 72, 55, .06); }
+.online-report-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.online-report-kicker { margin: 0 0 5px; color: #16816f; font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.online-report h2 { margin: 0; color: #183747; font-size: 21px; font-weight: 750; letter-spacing: -.035em; line-height: 1.3; }
+.online-report-badge { flex: 0 0 auto; border: 1px solid #d7e2e3; border-radius: 999px; padding: 5px 10px; background: #f4f7f7; color: #60747b; font-size: 10px; font-weight: 750; }
+.online-report-badge.is-found { border-color: #b9e1cf; background: #eaf7ef; color: #167451; }
+.online-report-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 14px 20px; margin: 22px 0 0; }
+.online-report-details dt { color: #7a8d93; font-size: 10px; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+.online-report-details dd { margin: 3px 0 0; color: #294452; font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+.online-report-details .online-barcode { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .05em; }
+.online-report-disclaimer { margin: 20px 0 0; border-top: 1px solid #e3ece6; padding-top: 15px; color: #687c7d; font-size: 12px; line-height: 1.7; }
+.online-report-source { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: #087e8b; font-size: 12px; font-weight: 750; text-decoration: none; }
+.online-report-source:hover { text-decoration: underline; }
 
 /* Keep the same calm, high-contrast finish on forms and data panels. */
 main input:not([type="checkbox"]), main select, main textarea { border-color: #cbd9df !important; border-radius: 10px !important; background-color: #fff !important; }
@@ -147,6 +160,8 @@ main h1 { letter-spacing: -.04em; }
   .action-grid { grid-template-columns: 1fr; gap: 12px; }
   .action-card { min-height: 180px; }
   .results-note { gap: 13px; padding: 20px; }
+  .online-report { padding: 19px; }
+  .online-report-heading { flex-direction: column; }
   .site-footer-inner { min-height: 82px; align-items: flex-start; justify-content: center; flex-direction: column; gap: 4px; padding: 14px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
