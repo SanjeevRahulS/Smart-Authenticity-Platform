@@ -12,28 +12,31 @@ const NAV_LINKS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen flex flex-col bg-slate-50 text-slate-900">
+    <div className="app-frame min-h-screen flex flex-col text-slate-900">
       <a href="#main-content" className="skip-link">
         {MESSAGES.common.skipToContent}
       </a>
 
-      <header className="bg-white border-b border-slate-300">
-        <div className="max-w-3xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-          <Link
-            href="/"
-            className="min-h-[44px] inline-flex items-center font-bold text-lg text-slate-900 hover:text-blue-700"
-          >
-            {MESSAGES.common.appName}
+      <header className="site-header">
+        <div className="site-header-inner">
+          <Link href="/" className="brand-lockup" aria-label={`${MESSAGES.common.appName} home`}>
+            <span className="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none">
+                <path d="M20 3.5 34 9v9.8c0 8.1-5.6 14.4-14 17.7C11.6 33.2 6 26.9 6 18.8V9l14-5.5Z" fill="currentColor" />
+                <path d="m13.8 20.2 4.1 4.1 8.5-9" stroke="white" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+            <span className="brand-copy">
+              <span className="brand-name">{MESSAGES.common.appName}</span>
+              <span className="brand-caption">Trust, made verifiable</span>
+            </span>
           </Link>
 
-          <nav aria-label={MESSAGES.common.navLabel}>
-            <ul className="flex flex-wrap items-center gap-1">
+          <nav aria-label={MESSAGES.common.navLabel} className="site-nav">
+            <ul>
               {NAV_LINKS.map((item) => (
                 <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className="min-h-[44px] px-2.5 inline-flex items-center rounded text-sm font-medium text-slate-700 hover:text-blue-700 hover:bg-slate-100"
-                  >
+                  <Link href={item.href} className="nav-link">
                     {item.label}
                   </Link>
                 </li>
@@ -43,17 +46,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="flex-1 w-full max-w-3xl mx-auto px-4 py-6"
-      >
+      <main id="main-content" tabIndex={-1} className="app-main flex-1 w-full mx-auto px-4 py-8 sm:px-6 sm:py-12">
         {children}
       </main>
 
-      <footer className="bg-white border-t border-slate-300">
-        <div className="max-w-3xl mx-auto px-4 py-4 text-sm text-slate-700">
-          {MESSAGES.common.footerNote}
+      <footer className="site-footer">
+        <div className="site-footer-inner">
+          <span className="footer-brand">{MESSAGES.common.appName}</span>
+          <span>{MESSAGES.common.footerNote}</span>
         </div>
       </footer>
     </div>
