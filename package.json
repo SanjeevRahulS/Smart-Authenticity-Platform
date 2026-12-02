@@ -1,0 +1,32 @@
+{
+  "name": "smart-product-auth",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build --webpack",
+    "start": "next start",
+    "lint": "tsc --noEmit",
+    "test": "vitest run",
+    "seed": "node -e \"const {spawnSync}=require('node:child_process');const fs=require('node:fs');function load(file){if(!fs.existsSync(file))return;for(const raw of fs.readFileSync(file,'utf8').split(/\\r?\\n/)){const line=raw.trim();if(!line||line.startsWith('#'))continue;const i=line.indexOf('=');if(i<0)continue;const key=line.slice(0,i).trim();let value=line.slice(i+1).trim();const dq=String.fromCharCode(34);const sq=String.fromCharCode(39);if((value.startsWith(dq)&&value.endsWith(dq)&&value.length>=2)||(value.startsWith(sq)&&value.endsWith(sq)&&value.length>=2))value=value.slice(1,-1);if(!process.env[key])process.env[key]=value;}}load('.env.local');load('.env');if(!process.env.TURSO_AUTH_TOKEN&&process.env.DATABASE_AUTH_TOKEN)process.env.TURSO_AUTH_TOKEN=process.env.DATABASE_AUTH_TOKEN;const result=spawnSync(process.execPath,['scripts/seed.mjs'],{stdio:'inherit',env:process.env});process.exit(result.status===null?1:result.status);\"",
+    "env:generate": "node scripts/generate-env.mjs"
+  },
+  "dependencies": {
+    "@libsql/client": "latest",
+    "html5-qrcode": "^2.3.8",
+    "next": "latest",
+    "qrcode": "latest",
+    "react": "latest",
+    "react-dom": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.1.0",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "tailwindcss": "4.1.0",
+    "typescript": "latest",
+    "vitest": "^3.2.4"
+  }
+}
